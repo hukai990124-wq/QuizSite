@@ -31,8 +31,14 @@ test('the user-curated AIB paper preserves its supplied key and flags disputed q
     assert.match(question.content.qhead, new RegExp('AI' + String(index + 1).padStart(3, '0')));
     assert.equal(question.choices.map(choice => choice.letter).join(''), 'ABCD');
     assert.ok(question.choices.some(choice => choice.letter === question.answer));
-    assert.match(question.content.stem, /lang="en"/);
-    assert.match(question.content.expl, /lang="zh-CN"/);
+    const blocks = [question.content.stem, question.content.expl,
+      ...question.choices.map(choice => choice.content['text.0'])];
+    for (const block of blocks) {
+      const languages = new Set(Array.from(block.matchAll(/<p class="(en|zh|ja) i18n-noloc" lang="(en|zh-CN|ja)">([^<])/g),
+        match => `${match[1]}:${match[2]}`));
+      assert.deepEqual(languages, new Set(['en:en', 'zh:zh-CN', 'ja:ja']),
+        `Question ${question.number} should include all three language blocks`);
+    }
   }
   for (const number of [14, 24, 26, 28, 30]) {
     assert.match(paper.questions[number - 1].content.expl, /备注：/);

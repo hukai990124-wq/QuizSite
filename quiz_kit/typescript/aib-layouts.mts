@@ -6,6 +6,7 @@ function aibPaper(count: number, attribution: string): Layout {
     {"slot":"title.0"},
     "</title>\r\n",
     {"layout":"style-3fab60f7761e2fbd01b0"},
+    "\r\n<style>html[data-lang=\"en\"] .wrap .zh{display:none}</style>",
     "<link rel=\"stylesheet\" href=\"/assets/quizsite-theme.css\" id=\"quizsite-theme-css\">\r\n<!--i18n:head-->\r\n",
     {"layout":"style-49059a140f67cf1e8026"},
     "\r\n",

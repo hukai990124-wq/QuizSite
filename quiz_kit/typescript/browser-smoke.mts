@@ -108,6 +108,24 @@ try {
     assert.ok((await isolated.request.head(new URL(src, page.url()).href)).ok(), 'Listening audio file missing');
     console.log('toeic-listening: audio source resolves');
 
+    for (const [path, count] of [['aws-aib/community01.html', 40], ['random.html?pool=aws-aib&size=10', 10]] as const) {
+      await page.goto(`${base}/${path}`);
+      const questions = page.locator('.q');
+      await questions.first().waitFor();
+      assert.equal(await questions.count(), count);
+      const question = questions.first();
+      for (const language of ['zh', 'ja', 'en']) {
+        await page.locator(`[data-set-lang="${language}"]`).click();
+        assert.equal(await page.locator('html').getAttribute('data-lang'), language);
+        assert.ok(await question.locator('.stem .en').first().isVisible());
+        for (const translated of ['zh', 'ja']) {
+          assert.equal(await question.locator(`.stem .${translated}`).isVisible(), language === translated);
+          assert.equal(await question.locator(`.opt .${translated}`).first().isVisible(), language === translated);
+        }
+      }
+      console.log(`${path}: all language switches preserve the original English question`);
+    }
+
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${base}/programming/css.html`);
     assert.equal(await page.locator('.q').count(), 20);
