@@ -108,7 +108,11 @@ try {
     assert.ok((await isolated.request.head(new URL(src, page.url()).href)).ok(), 'Listening audio file missing');
     console.log('toeic-listening: audio source resolves');
 
-    for (const [path, count] of [['aws-aib/community01.html', 40], ['random.html?pool=aws-aib&size=10', 10]] as const) {
+    for (const [path, count] of [
+      ['aws-aib/community01.html', 40], ['random.html?pool=aws-aib&size=10', 10],
+      ['aws-soa/part05.html', 19], ['random.html?pool=aws-soa&size=10', 10],
+      ['random.html?pool=aws-soa&size=50', 50],
+    ] as const) {
       await page.goto(`${base}/${path}`);
       const questions = page.locator('.q');
       await questions.first().waitFor();
@@ -125,6 +129,15 @@ try {
       }
       console.log(`${path}: all language switches preserve the original English question`);
     }
+
+    await page.goto(`${base}/aws-soa/part01.html`);
+    const multi = page.locator('.q[data-ans*=","]').first();
+    const multiKey = (await multi.getAttribute('data-ans'))!.split(',');
+    assert.equal(multiKey.length, 2);
+    for (const letter of multiKey) await multi.locator(`.opt[data-letter="${letter}"]`).click();
+    await multi.locator('.js-submit').click();
+    assert.equal(await multi.locator('.opt.ok').count(), multiKey.length);
+    console.log('aws-soa: imported multi-select grades the complete answer set');
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${base}/programming/css.html`);

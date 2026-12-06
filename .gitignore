@@ -70,6 +70,7 @@ _imgtest/
 /site/aws-mla/**/*.html
 /question-banks/aws-mla/**/*.html
 /site/aws-saa/**/*.html
+/site/aws-soa/**/*.html
 /question-banks/aws-saa/**/*.html
 /site/dele-a1/**/*.html
 /question-banks/dele-a1/**/*.html

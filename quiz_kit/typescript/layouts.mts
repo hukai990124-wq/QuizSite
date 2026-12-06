@@ -37140,4 +37140,16 @@ const layouts: Layouts = {
   ]
 };
 
-export default layouts;
+// Extend the shared four-choice layout with extra option slots for SOA multi-select.
+function soaQuestion(extraChoices: number) {
+  return layouts['question-3e46fad86092fd4129c5']!.flatMap(part => {
+    if (typeof part === 'string' || !('slot' in part) || part.slot !== 'choice.3') return [part];
+    return [part, ...Array.from({ length: extraChoices }, (_, i) => ({ slot: `choice.${i + 4}` }))];
+  });
+}
+
+export default {
+  ...layouts,
+  'soa-question-5': soaQuestion(1),
+  'soa-question-6': soaQuestion(2),
+} satisfies Layouts;

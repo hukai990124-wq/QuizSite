@@ -61,7 +61,7 @@ test('MLA exposes the same random 50-question exam entrance as the other AWS ban
 
 test('every random AWS exam entry has an adjacent ten-question practice link',async()=>{
   const {readFile}=await import('node:fs/promises');
-  for (const pool of ['aws-clf','aws-aif','aws-saa','aws-aip','aws-mla']) {
+  for (const pool of ['aws-clf','aws-aif','aws-saa','aws-aip','aws-mla','aws-soa']) {
     const page=await readFile(new URL(`../site/${pool}/index.html`,import.meta.url),'utf8');
     assert.match(page,new RegExp(`pool=${pool}&amp;size=50">[^<]+</a>\\s*<a [^>]*pool=${pool}&amp;size=10">`),pool);
   }
